@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Hari Prasanth | Data Engineer & Analyst</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0f1e;--bg2:#0d1426;--bg3:#111827;--card:#141d35;--card2:#1a2540;
+  --text:#e8eaf6;--muted:#8892b0;--accent:#64ffda;--accent2:#7c83ff;
+  --border:#1e2d4a;--nav-h:64px;
+}
+.light{
+  --bg:#f0f4ff;--bg2:#e8edf8;--bg3:#dde3f5;--card:#ffffff;--card2:#f5f7ff;
+  --text:#1a1f36;--muted:#4a5568;--accent:#0ea572;--accent2:#5a60e8;
+  --border:#c5cde8;--nav-h:64px;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;transition:background .3s,color .3s;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;z-index:100;backdrop-filter:blur(10px);}
+.nav-logo{font-size:1rem;font-weight:700;color:var(--accent);letter-spacing:.5px;}
+.nav-links{display:flex;gap:1.5rem;list-style:none;}
+.nav-links a{color:var(--muted);font-size:.9rem;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);text-decoration:none;}
+.theme-btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:.4rem .9rem;border-radius:20px;cursor:pointer;font-size:.85rem;transition:all .2s;}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* SECTIONS */
+section{padding:6rem 2rem 4rem;max-width:1000px;margin:0 auto;}
+.section-title{font-size:1.6rem;font-weight:700;margin-bottom:2.5rem;position:relative;display:inline-block;}
+.section-title::after{content:'';position:absolute;bottom:-8px;left:0;width:60%;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:0;}
+.hero-inner{display:flex;align-items:center;gap:4rem;flex-wrap:wrap;}
+.hero-text{flex:1;min-width:280px;}
+.hero-greeting{color:var(--accent);font-size:1rem;font-weight:600;letter-spacing:2px;margin-bottom:.75rem;opacity:0;animation:fadeUp .6s .2s forwards;}
+.hero-name{font-size:3.2rem;font-weight:800;line-height:1.1;margin-bottom:.75rem;opacity:0;animation:fadeUp .6s .4s forwards;}
+.hero-name span{color:var(--accent);}
+.hero-tagline{font-size:1.1rem;color:var(--muted);margin-bottom:1.5rem;opacity:0;animation:fadeUp .6s .6s forwards;}
+.typed-text{color:var(--accent2);font-weight:600;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .6s .8s forwards;}
+.btn-primary{background:var(--accent);color:#0a0f1e;padding:.7rem 1.5rem;border-radius:8px;font-weight:700;font-size:.9rem;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem;}
+.btn-primary:hover{opacity:.85;text-decoration:none;transform:translateY(-2px);}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);padding:.7rem 1.5rem;border-radius:8px;font-weight:600;font-size:.9rem;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-2px);}
+.hero-photo{opacity:0;animation:fadeUp .6s 1s forwards;}
+.photo-ring{width:220px;height:220px;border-radius:50%;border:3px solid var(--accent);padding:5px;background:var(--card);}
+.photo-ring img,.photo-placeholder{width:100%;height:100%;border-radius:50%;object-fit:cover;}
+.photo-placeholder{background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:4rem;color:var(--accent);font-weight:800;}
+.social-links{display:flex;gap:.75rem;margin-top:1.25rem;opacity:0;animation:fadeUp .6s 1s forwards;}
+.social-links a{color:var(--muted);font-size:.85rem;border:1px solid var(--border);padding:.4rem .8rem;border-radius:6px;transition:all .2s;display:inline-flex;align-items:center;gap:.35rem;}
+.social-links a:hover{color:var(--accent);border-color:var(--accent);text-decoration:none;}
+
+/* SKILLS */
+#skills{background:var(--bg2);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;}
+.skill-cat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;}
+.skill-cat h3{font-size:.85rem;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1rem;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:.8rem;padding:.3rem .7rem;border-radius:20px;font-weight:500;transition:all .2s;}
+.tag:hover{border-color:var(--accent);color:var(--accent);}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all .25s;display:flex;flex-direction:column;}
+.project-card:hover{border-color:var(--accent);transform:translateY(-4px);}
+.proj-icon{font-size:1.5rem;margin-bottom:.75rem;}
+.proj-title{font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+.proj-desc{font-size:.85rem;color:var(--muted);line-height:1.6;flex:1;margin-bottom:1rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+.proj-tag{background:rgba(100,255,218,.1);color:var(--accent);font-size:.75rem;padding:.2rem .6rem;border-radius:20px;font-weight:600;}
+.proj-links{display:flex;gap:.75rem;}
+.proj-link{font-size:.8rem;color:var(--muted);border:1px solid var(--border);padding:.3rem .7rem;border-radius:6px;transition:all .2s;display:inline-flex;align-items:center;gap:.3rem;}
+.proj-link:hover{color:var(--accent);border-color:var(--accent);text-decoration:none;}
+
+/* EXPERIENCE */
+#experience{background:var(--bg2);}
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--border);}
+.tl-item{position:relative;margin-bottom:2.5rem;}
+.tl-dot{position:absolute;left:-2.4rem;top:.3rem;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--bg2);}
+.tl-date{font-size:.8rem;color:var(--accent);font-weight:600;letter-spacing:1px;margin-bottom:.3rem;}
+.tl-title{font-size:1.05rem;font-weight:700;margin-bottom:.2rem;}
+.tl-company{font-size:.9rem;color:var(--muted);margin-bottom:.75rem;}
+.tl-bullets{list-style:none;padding:0;}
+.tl-bullets li{font-size:.88rem;color:var(--muted);padding:.25rem 0 .25rem 1rem;position:relative;line-height:1.5;}
+.tl-bullets li::before{content:'▹';position:absolute;left:0;color:var(--accent);}
+
+/* CERTIFICATIONS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;gap:.85rem;align-items:flex-start;transition:all .2s;}
+.cert-card:hover{border-color:var(--accent2);}
+.cert-icon{font-size:1.4rem;flex-shrink:0;}
+.cert-name{font-size:.9rem;font-weight:700;margin-bottom:.2rem;}
+.cert-org{font-size:.8rem;color:var(--muted);}
+
+/* CONTACT */
+#contact{background:var(--bg2);}
+.contact-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;text-align:center;max-width:580px;margin:0 auto;}
+.contact-box p{color:var(--muted);margin-bottom:1.5rem;line-height:1.7;}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;}
+.contact-link{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.3rem;border-radius:8px;border:1px solid var(--border);font-size:.9rem;font-weight:600;color:var(--text);transition:all .2s;}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-2px);}
+
+/* RESUME BOX */
+.resume-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;position:relative;transition:border-color .25s;}
+.resume-box:hover{border-color:var(--accent);}
+.resume-left{display:flex;align-items:center;gap:1rem;}
+.resume-icon{font-size:2.2rem;flex-shrink:0;}
+.resume-title{font-size:1rem;font-weight:700;margin-bottom:.25rem;}
+.resume-sub{font-size:.82rem;color:var(--muted);margin-bottom:.5rem;}
+.resume-tags{display:flex;gap:.4rem;flex-wrap:wrap;}
+.resume-dl{white-space:nowrap;flex-shrink:0;}
+
+/* RESUME HOVER PREVIEW */
+.resume-preview{
+  display:none;position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);
+  width:520px;max-width:94vw;
+  background:var(--card);border:1px solid var(--accent);border-radius:12px;
+  padding:1.25rem 1.5rem;z-index:200;
+  box-shadow:0 8px 40px rgba(100,255,218,.08);
+  pointer-events:none;
+}
+.resume-preview::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:14px;height:8px;background:var(--card);clip-path:polygon(0 0,100% 0,50% 100%);border-left:1px solid var(--accent);border-right:1px solid var(--accent);}
+.resume-box:hover .resume-preview{display:block;}
+.rp-header{text-align:center;border-bottom:1px solid var(--border);padding-bottom:.75rem;margin-bottom:.75rem;}
+.rp-name{font-size:1.1rem;font-weight:800;color:var(--accent);}
+.rp-contact{font-size:.72rem;color:var(--muted);margin-top:.2rem;}
+.rp-section{margin-bottom:.7rem;}
+.rp-sec-title{font-size:.68rem;font-weight:800;letter-spacing:1.5px;color:var(--accent2);margin-bottom:.25rem;}
+.rp-job{font-size:.78rem;color:var(--text);margin-bottom:.15rem;}
+.rp-job span{color:var(--muted);float:right;}
+.rp-text{font-size:.75rem;color:var(--muted);line-height:1.55;}
+.rp-footer{text-align:center;font-size:.68rem;color:var(--muted);border-top:1px solid var(--border);padding-top:.6rem;margin-top:.5rem;}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:640px){
+  .hero-inner{flex-direction:column-reverse;text-align:center;}
+  .hero-btns,.social-links{justify-content:center;}
+  .hero-name{font-size:2.2rem;}
+  nav{padding:0 1rem;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Hari Prasanth Bandla</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="theme-btn" onclick="toggleTheme()">☀ Light</button>
+</nav>
+
+<!-- HERO -->
+<section id="about" style="padding-top:calc(var(--nav-h) + 3rem);">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-greeting">👋 HEY THERE, I'M</p>
+      <h1 class="hero-name">Hari<span> Prasanth</span></h1>
+      <p class="hero-tagline"><span class="typed-text" id="typed"></span></p>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:1.25rem;opacity:0;animation:fadeUp .6s .7s forwards;">
+        B.Tech CSE (AI) graduate from Parul University with hands-on experience in building end-to-end data pipelines using Azure, Databricks, and PySpark. Passionate about turning raw data into meaningful insights and scalable engineering solutions.
+      </p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="mailto:bandlahariprasanth@gmail.com">📬 Hire Me</a>
+        <a class="btn-outline" href="assets/Hari_Prasanth_Resume .pdf" download="Hari_Prasanth_Resume.pdf">📄 Download Resume</a>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com/hariprasanth02" target="_blank">⌥ GitHub</a>
+        <a href=" https://www.linkedin.com/in/hariprasanthbandla/" target="_blank">🔗 LinkedIn</a>
+        <a href="mailto:bandlahariprasanth@gmail.com">✉ Email</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-ring">
+        <img src="assets/profile.jpg" alt="Hari Prasanth" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title reveal">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-cat reveal">
+      <h3>Data Engineering</h3>
+      <div class="skill-tags">
+        <span class="tag">Azure Databricks</span><span class="tag">PySpark</span><span class="tag">Azure Data Factory</span>
+        <span class="tag">ADF</span><span class="tag">Delta Lake</span><span class="tag">Snowflake</span>
+        <span class="tag">ADLS Gen2</span><span class="tag">Kafka</span>
+        <span class="tag">ETL Pipelines</span><span class="tag">Medallion Architecture</span>
+      </div>
+    </div>
+    <div class="skill-cat reveal">
+      <h3>Data Analytics</h3>
+      <div class="skill-tags">
+        <span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Excel</span>
+        <span class="tag">Python</span><span class="tag">Pandas</span>
+        <span class="tag">NumPy</span><span class="tag">Matplotlib</span>
+        <span class="tag">Seaborn</span><span class="tag">DAX</span>
+      </div>
+    </div>
+
+    <!-- <div class="skill-cat reveal">
+      <h3>Cloud & DevOps</h3>
+      <div class="skill-tags">
+        <span class="tag">Microsoft Azure</span><span class="tag">Synapse Analytics</span>
+        <span class="tag">Git & GitHub</span><span class="tag">REST APIs</span>
+        <span class="tag">Databricks SQL</span>
+      </div>
+    </div>
+    <div class="skill-cat reveal">
+      <h3>Development</h3>
+      <div class="skill-tags">
+        <span class="tag">React.js</span><span class="tag">Node.js</span>
+        <span class="tag">Express.js</span><span class="tag">MongoDB</span>
+        <span class="tag">JavaScript</span><span class="tag">HTML/CSS</span>
+      </div>
+    </div>
+  </div> -->
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title reveal">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="proj-icon">⚡</div>
+      <div class="proj-title">E-commerce Databricks Data Pipeline</div>
+      <div class="proj-desc">Designed and implemented a scalable analytics pipeline leveraging Azure Databricks, Delta Lake, and PySpark. Processed 100K+ raw e‑commerce records using the Bronze–Silver–Gold architecture, 
+        ensuring clean, structured data for downstream reporting. 
+        Built Power BI dashboards on top of the Gold layer to deliver actionable insights, including order status trends, customer segmentation, and revenue aggregation across product categories.</div>
+      <div class="proj-tags"><span class="proj-tag">Azure Databricks</span><span class="proj-tag">PySpark</span><span class="proj-tag">Delta Lake</span><span class="proj-tag">Power BI</span></div>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/hariprasanth02/E-commerce-Databricks-project" target="_blank">⌥ GitHub</a>
+        <!-- <a class="proj-link" href="#">🌐 Live Demo</a> -->
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-icon">📊</div>
+      <div class="proj-title">Global Electronics Analysis</div>
+      <div class="proj-desc">
+        A 4-page interactive Power BI dashboard delivering a 360° view of business performance across $55.76M in revenue, 15,266 customers, 
+        and 67 stores. The dashboard covers Executive KPIs, Sales & Product Analytics, Customer Behavior, and Regional Store Analysis — 
+        enabling data-driven decisions through dynamic slicers for Country, Brand, Year, Quarter, Month, and Category.
+      </div>
+      <div class="proj-tags"><span class="proj-tag">Power BI</span><span class="proj-tag">DAX</span><span class="proj-tag">Power Query</span><span class="proj-tag">Excel</span></div>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/hariprasanth02/Global-Electronics-Analysis" target="_blank">⌥ GitHub</a>
+        <a class="proj-link" href="https://app.powerbi.com/view?r=eyJrIjoiYWNkNGNmMmQtNGE2Ny00NzM1LWI0ZWEtZTAyMDBiODUyY2NlIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9">🌐 Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-icon">📊</div>
+      <div class="proj-title">Telecom Churn Analysis Dashboard</div>
+      <div class="proj-desc">
+        Developed a customer churn analytics solution using Power BI, Python (Scikit‑learn, Pandas, NumPy), and DAX. Analyzed 6,418 customer records, uncovering a 27% churn rate driven by contract type, service usage, and geography. Identified high‑risk segments such as month‑to‑month users (46.5% churn) and Fiber Optic customers (41.1%), enabling targeted retention strategies and data‑driven decision making.
+      </div>
+      <div class="proj-tags"><span class="proj-tag">Power BI</span><span class="proj-tag">DAX</span><span class="proj-tag">SQL</span></div>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/hariprasanth02/Telecom-Churn-Analysis-and-Prediction" target="_blank">⌥ GitHub</a>
+        <a class="proj-link" href="https://app.powerbi.com/view?r=eyJrIjoiNmI4YjI5NjItMGZhYS00Y2VmLTgxNzMtNmM4YWVmMTU1YWE2IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9">🌐 Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-icon">📊</div>
+      <div class="proj-title">Car Sales Dashboard Analysis</div>
+      <div class="proj-desc">Built an interactive sales analytics dashboard using Power BI, DAX, and Excel, consolidating $371.2M in sales data from 13,300+ transactions. Delivered insights into regional and product trends while integrating 5+ key metrics — including YTD/MTD sales, average price, and YoY growth — into a unified, decision‑ready dashboard.</div>
+      <div class="proj-tags"><span class="proj-tag">Power BI</span><span class="proj-tag">Python</span><span class="proj-tag">SQL</span></div>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/hariprasanth02/Car-Sales-Dashboard-Analysis" target="_blank">⌥ GitHub</a>
+        <a class="proj-link" href="https://app.powerbi.com/view?r=eyJrIjoiNWI0Zjg2YTEtODljYS00NTk4LWE3ZDAtMTQ3YmY1ODQ4NmZiIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9">🌐 Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-icon">📊</div>
+      <div class="proj-title">Credit Card Report Analysis</div>
+      <div class="proj-desc">
+        Developed an interactive analytics dashboard using Power BI, DAX, Power Query, and SQL, analyzing 656K transactions and $55.3M in revenue. Delivered actionable insights by identifying major revenue‑driving customer segments, including Blue card users contributing $46M revenue, enabling data‑driven strategy and performance tracking.
+      </div>
+      <div class="proj-tags"><span class="proj-tag">Power BI</span><span class="proj-tag">Python</span><span class="proj-tag">SQL</span></div>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/hariprasanth02/Credit-Card-Report-Analysis" target="_blank">⌥ GitHub</a>
+        <a class="proj-link" href="https://app.powerbi.com/view?r=eyJrIjoiZjU4NjFjNDEtYTk2Ni00Mzg0LWI0ZTMtYzZiNjMwZmU3MjdiIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9">🌐 Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-icon">🏨</div>
+      <div class="proj-title">QuickStay – Hotel Booking App</div>
+      <div class="proj-desc">Full-stack MERN hotel booking platform with authentication, room listings, booking management, and a responsive UI for seamless user experience.</div>
+      <div class="proj-tags"><span class="proj-tag">React.js</span><span class="proj-tag">Node.js</span><span class="proj-tag">MongoDB</span></div>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/hariprasanth02/QuickStay---A-hotel-booking-application" target="_blank">⌥ GitHub</a>
+        <a class="proj-link" href="stayzy-six.vercel.app">🌐 Live Demo</a>
+      </div>
+    </div>
+
+   
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2 class="section-title reveal">Experience</h2>
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">FEB 2026 – APR 2026 · HYDERABAD</div>
+      <div class="tl-title">Data Engineering Intern</div>
+      <div class="tl-company">CloudServ System India Private Limited</div>
+      <ul class="tl-bullets">
+        <li>Designed and deployed end-to-end ETL pipelines using Azure Data Factory and ADLS Gen2.</li>
+        <li>Implemented Bronze–Silver–Gold Medallion architecture with Delta Lake on Azure Databricks.</li>
+        <li>Processed and transformed large datasets using PySpark and Databricks SQL for reporting.</li>
+        <li>Automated pipeline orchestration and monitored data quality across ingestion layers.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2025 · INTERNSHIP</div>
+      <div class="tl-title">Software Development Intern</div>
+      <div class="tl-company">Bluestock Fintech</div>
+      <ul class="tl-bullets">
+        <li>Built RESTful APIs with Node.js and Express.js for fintech application features.</li>
+        <li>Developed responsive frontend components using React.js with seamless API integration.</li>
+        <li>Collaborated on an Agile team, contributing to sprint planning and code reviews.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <h2 class="section-title reveal">Resume</h2>
+  <div class="resume-box reveal">
+    <div class="resume-left">
+      <div class="resume-icon">📄</div>
+      <div>
+        <div class="resume-title">Hari Prasanth — Resume</div>
+        <div class="resume-sub">Data Engineer & Analyst · B.Tech CSE (AI) · 2026</div>
+        <div class="resume-tags">
+          <span class="proj-tag">Azure</span>
+          <span class="proj-tag">PySpark</span>
+          <span class="proj-tag">Power BI</span>
+          <span class="proj-tag">SQL</span>
+        </div>
+      </div>
+    </div>
+    <a class="btn-primary resume-dl" href="assets/Hari_Prasanth_Resume .pdf" download="Hari_Prasanth_Resume.pdf">⬇ Download PDF</a>
+
+    <!-- HOVER PREVIEW -->
+    <div class="resume-preview">
+      <div class="rp-header">
+        <div class="rp-name">Hari Prasanth</div>
+        <div class="rp-contact">bandlahariprasanth@gmail.com · Hyderabad, India · github.com/hariprasanth02</div>
+      </div>
+      <div class="rp-section">
+        <div class="rp-sec-title">SUMMARY</div>
+        <div class="rp-text">B.Tech CS (AI) graduate with hands-on experience in Azure-based data engineering, ETL pipeline development, and analytics. Proficient in PySpark, ADF, Databricks, and Power BI. Seeking Data Engineer / Data Analyst roles.</div>
+      </div>
+      <div class="rp-section">
+        <div class="rp-sec-title">EXPERIENCE</div>
+        <div class="rp-job"><b>Data Engineering Intern</b> · CloudServ System India Pvt. Ltd. <span>Feb 2026 – Apr 2026</span></div>
+        <div class="rp-text">ETL pipelines · ADF · Databricks · PySpark · Medallion Architecture · Delta Lake</div>
+        <div class="rp-job" style="margin-top:.4rem;"><b>SDE Intern</b> · Bluestock Fintech <span>2025</span></div>
+        <div class="rp-text">React.js · Node.js · Express.js · REST APIs · MongoDB</div>
+      </div>
+      <div class="rp-section">
+        <div class="rp-sec-title">KEY PROJECTS</div>
+        <div class="rp-text">· Azure End-to-End Data Pipeline &nbsp;· AI Resume Analyzer &nbsp;· Telecom Churn Dashboard &nbsp;· Kafka E-Commerce Pipeline &nbsp;· QuickStay Booking App</div>
+      </div>
+      <div class="rp-section">
+        <div class="rp-sec-title">SKILLS</div>
+        <div class="rp-text">Azure Databricks · ADF · PySpark · Delta Lake · Power BI · SQL · Python ·DAX · Git</div>
+      </div>
+      <div class="rp-section">
+        <div class="rp-sec-title">EDUCATION</div>
+        <div class="rp-text"><b>B.Tech Computer Science (AI)</b> · Parul University · 2026 · CGPA 7.67</div>
+      </div>
+      <div class="rp-footer">Hover preview · Download PDF for full resume</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <h2 class="section-title reveal">Certifications</h2>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-icon">☁️</div>
+      <div><div class="cert-name">Databricks Accredited AI Agent Fundamentals</div><div class="cert-org"> Databricks</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🗄️</div>
+      <div><div class="cert-name">Database & SQL</div><div class="cert-org">Infosys Springboard</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🌐</div>
+      <div><div class="cert-name">Computer Networks</div><div class="cert-org">NPTEL / IIT Kharagpur</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">💻</div>
+      <div><div class="cert-name">Operating Systems Basics</div><div class="cert-org">Cisco Networking Academy</div></div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title reveal">Get In Touch</h2>
+  <div class="contact-box reveal">
+    <p>I'm actively looking for Data Engineer and Data Analyst roles. Whether you have an opportunity, a question, or just want to connect — my inbox is always open!</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:bandlahariprasanth@gmail.com">✉ bandlahariprasanth@gmail.com</a>
+      <a class="contact-link" href="https://github.com/hariprasanth02" target="_blank">⌥ GitHub</a>
+      <a class="contact-link" href=" https://www.linkedin.com/in/hariprasanthbandla/" target="_blank">🔗 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & Built by <strong>Hari Prasanth</strong> · 2025</p>
+</footer>
+
+<script>
+// THEME TOGGLE
+let dark=true;
+function toggleTheme(){
+  dark=!dark;
+  document.body.className=dark?'':'light';
+  document.querySelector('.theme-btn').textContent=dark?'☀ Light':'🌙 Dark';
+}
+
+// TYPED EFFECT
+const roles=['Data Engineer','Data Analyst'];
+let ri=0,ci=0,del=false;
+function type(){
+  const r=roles[ri];
+  const el=document.getElementById('typed');
+  if(!del){
+    el.textContent=r.slice(0,++ci);
+    if(ci===r.length){del=true;setTimeout(type,1800);return;}
+  } else {
+    el.textContent=r.slice(0,--ci);
+    if(ci===0){del=false;ri=(ri+1)%roles.length;}
+  }
+  setTimeout(type,del?60:100);
+}
+type();
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
